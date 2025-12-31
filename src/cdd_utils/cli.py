@@ -47,7 +47,7 @@ Modes:
 
 Smart mode (--dry-run --smart or --smart-fix) distinguishes:
   LEGITIMATE: Isolated non-ASCII (intentional symbols like • ↻ →)
-  SUSPICIOUS: Clustered non-ASCII (likely corruption like â†')
+  SUSPICIOUS: Clustered non-ASCII (likely corruption like ->)
 
 Examples:
   cdd-utils utf8 --report src/              # Find all non-ASCII
