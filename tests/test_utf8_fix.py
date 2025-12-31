@@ -107,7 +107,7 @@ class TestClassifyIssuesSmart:
     def test_clustered_is_suspicious(self):
         """Adjacent non-ASCII should be suspicious."""
         # Simulate corruption: adjacent non-ASCII characters
-        line = 'text \u00e2\u2020\u2019 more'  # â†' as separate chars
+        line = 'text \u00e2\u2020\u2019 more'  # -> as separate chars
         issues = scan_content(line)
         legit, susp = classify_issues_smart(line, issues)
         # All clustered chars should be suspicious
@@ -116,7 +116,7 @@ class TestClassifyIssuesSmart:
     def test_mixed_classification(self):
         """Line with both isolated and clustered should classify correctly."""
         # Isolated bullet, then corruption  
-        line = '\u2022 item \u00e2\u2020\u2019 next'  # • item â†' next
+        line = '\u2022 item \u00e2\u2020\u2019 next'  # • item -> next
         issues = scan_content(line)
         legit, susp = classify_issues_smart(line, issues)
         # Bullet is isolated (legitimate), corruption is clustered (suspicious)

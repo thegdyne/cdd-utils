@@ -7,7 +7,7 @@ For code (Python, SuperCollider, etc.), ASCII is almost always correct.
 
 SMART MODE: Distinguishes between:
   - Legitimate: Isolated non-ASCII (intentional symbols like • ↻ →)
-  - Suspicious: Clustered non-ASCII (likely corruption like â†')
+  - Suspicious: Clustered non-ASCII (likely corruption like ->)
 
 Detects:
 - Invalid UTF-8 sequences (partial/corrupted bytes)
@@ -399,7 +399,7 @@ def print_report(reports: List[FileReport], verbose: bool = True) -> Tuple[int, 
         if report.has_invalid_utf8:
             invalid_utf8_count += 1
             print(f"\n  {report.path}")
-            print(f"   ⚠️  INVALID UTF-8: {report.error}")
+            print(f"   ??  INVALID UTF-8: {report.error}")
         
         if not report.issues and not report.has_invalid_utf8:
             continue
@@ -610,7 +610,7 @@ def utf8_main(args) -> int:
     print(f"  Files with non-ASCII: {files_with_issues}")
     print(f"  Total non-ASCII chars: {total_issues}")
     if invalid_utf8:
-        print(f"  ⚠️  Files with INVALID UTF-8: {invalid_utf8}")
+        print(f"  ??  Files with INVALID UTF-8: {invalid_utf8}")
     
     if total_issues == 0 and invalid_utf8 == 0:
         print("\n✓ All clean - pure ASCII!")
